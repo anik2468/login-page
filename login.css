@@ -1,0 +1,307 @@
+/* ====== RESET ====== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at top, #1a1a1f, #010103 60%);
+  color: #fff;
+}
+
+/* ====== CARD WRAPPER ====== */
+.auth-wrapper {
+  width: min(950px, 95vw);
+  height: 500px;
+  position: relative;
+  border-radius: 22px;
+  padding: 2px;
+  background: radial-gradient(circle at top left, #ff7a3c, #b3002d);
+  box-shadow: 0 0 35px rgba(255, 60, 60, 0.7);
+}
+
+.auth-card {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 20px;
+  overflow: hidden;
+  background: radial-gradient(circle at bottom, #050509, #151117 55%);
+}
+
+/* Glow frame inside */
+.auth-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 120, 70, 0.25),
+    transparent 35%,
+    transparent 65%,
+    rgba(255, 120, 70, 0.25)
+  );
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+
+/* ====== PANELS ====== */
+.panel {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  padding: 60px 55px;
+  z-index: 1;
+  transition: all 0.7s ease-in-out;
+}
+
+.panel-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+  color: #fff;
+}
+
+.panel-text h1 {
+  font-size: 2.7rem;
+  line-height: 1.1;
+  letter-spacing: 1px;
+}
+
+.panel-text p {
+  max-width: 260px;
+  font-size: 0.95rem;
+  color: #f8d1d1;
+}
+
+.panel-text span {
+  font-size: 0.8rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #ffb5b5;
+}
+
+.panel-form {
+  background: linear-gradient(
+    145deg,
+    rgba(0, 0, 0, 0.93),
+    rgba(16, 9, 13, 0.98)
+  );
+  border-radius: 18px;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.65);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 22px;
+}
+
+.panel-form::before {
+  /* diagonal red overlay */
+  content: "";
+  position: absolute;
+  inset: -80px -120px;
+  background: linear-gradient(
+    120deg,
+    rgba(255, 80, 80, 0.06),
+    transparent 40%
+  );
+  pointer-events: none;
+  z-index: -1;
+}
+
+.panel-form h2 {
+  font-size: 2.1rem;
+  margin-bottom: 5px;
+}
+
+.field-group {
+  width: 100%;
+}
+
+.field-label {
+  font-size: 0.9rem;
+  margin-bottom: 4px;
+  color: #ff9a8b;
+}
+
+.field-wrapper {
+  position: relative;
+}
+
+.field-wrapper input {
+  width: 100%;
+  padding: 10px 36px 10px 8px;
+  border: none;
+  border-bottom: 1px solid #ff8a71;
+  background: transparent;
+  color: #fff;
+  font-size: 0.98rem;
+  outline: none;
+  transition: border 0.25s ease, transform 0.2s ease;
+}
+
+.field-wrapper input:focus {
+  border-bottom-color: #ffceb5;
+  transform: translateY(-1px);
+}
+
+.icon {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.9rem;
+  opacity: 0.75;
+}
+
+.btn-primary {
+  width: 100%;
+  border: none;
+  outline: none;
+  margin-top: 10px;
+  padding: 12px 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ff8243, #ff003c);
+  color: #fff;
+  font-size: 1rem;
+  letter-spacing: 0.8px;
+  cursor: pointer;
+  box-shadow: 0 10px 18px rgba(255, 70, 70, 0.4);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 16px 25px rgba(255, 80, 80, 0.55);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+  box-shadow: 0 8px 15px rgba(255, 80, 80, 0.45);
+}
+
+.bottom-text {
+  margin-top: 4px;
+  font-size: 0.85rem;
+  color: #e3c1c1;
+}
+
+.bottom-text a {
+  color: #ff9a8b;
+  text-decoration: none;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.bottom-text a:hover {
+  text-decoration: underline;
+}
+
+/* ====== POSITIONING STATES ====== */
+/* Default: show login (form left, text right) */
+.login-panel {
+  left: 0;
+  padding-inline: 55px;
+}
+
+.register-panel {
+  left: 100%;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.panel-text {
+  right: 0;
+  width: 50%;
+  text-align: left;
+}
+
+.auth-card.show-register .panel-text {
+  left: 0;
+  right: auto;
+}
+
+/* When register is active */
+.auth-card.show-register .login-panel {
+  left: -100%;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.auth-card.show-register .register-panel {
+  left: 50%;
+  opacity: 1;
+  pointer-events: all;
+}
+
+/* Intro animation effect for panel text */
+.auth-card:not(.show-register) .panel-text {
+  animation: fadeSlideInRight 0.7s ease forwards;
+}
+
+.auth-card.show-register .panel-text {
+  animation: fadeSlideInLeft 0.7s ease forwards;
+}
+
+@keyframes fadeSlideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(35px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fadeSlideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-35px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* ====== RESPONSIVE ====== */
+@media (max-width: 780px) {
+  .auth-wrapper {
+    height: auto;
+  }
+
+  .auth-card {
+    min-height: 540px;
+  }
+
+  .panel-text {
+    display: none; /* small screen: only form */
+  }
+
+  .panel {
+    position: relative;
+    width: 100%;
+    padding: 40px 26px 32px;
+  }
+
+  .auth-card.show-register .register-panel,
+  .auth-card .login-panel {
+    left: 0;
+    opacity: 1;
+    pointer-events: all;
+  }
+
+  .auth-card.show-register .login-panel {
+    display: none;
+  }
+}

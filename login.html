@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Login / Register Transition</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="login.css" />
+</head>
+<body>
+  <div class="auth-wrapper">
+    <div class="auth-card" id="authCard">
+      <!-- TEXT SIDE (WELCOME BACK) -->
+      <div class="panel panel-text" id="textPanel">
+        <span id="textTagline">WELCOME</span>
+        <h1 id="textTitle">BACK!</h1>
+        <p id="textBody">
+          Kindrop means “a kind drop” — a small act that creates big impact</p>
+      </div>
+
+      <!-- LOGIN FORM -->
+      <div class="panel panel-form login-panel">
+        <h2>Login</h2>
+
+        <div class="field-group">
+          <div class="field-label">Username</div>
+          <div class="field-wrapper">
+            <input type="text" placeholder="Enter username" />
+            <span class="icon">👤</span>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <div class="field-label">Password</div>
+          <div class="field-wrapper">
+            <input type="password" placeholder="Enter password" />
+            <span class="icon">🔒</span>
+          </div>
+        </div>
+
+        <button class="btn-primary">Login</button>
+
+        <div class="bottom-text">
+          Don't have an account?
+          <a href="#" id="showRegister">Sign Up</a>
+        </div>
+      </div>
+
+      <!-- REGISTER FORM -->
+      <div class="panel panel-form register-panel">
+        <h2>Register</h2>
+
+        <div class="field-group">
+          <div class="field-label">Username</div>
+          <div class="field-wrapper">
+            <input type="text" placeholder="Choose username" />
+            <span class="icon">👤</span>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <div class="field-label">Email</div>
+          <div class="field-wrapper">
+            <input type="email" placeholder="you@example.com" />
+            <span class="icon">📧</span>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <div class="field-label">Password</div>
+          <div class="field-wrapper">
+            <input type="password" placeholder="Create password" />
+            <span class="icon">🔒</span>
+          </div>
+        </div>
+
+        <button class="btn-primary">Register</button>
+
+        <div class="bottom-text">
+          Already have an account?
+          <a href="#" id="showLogin">Sign In</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="login.js"></script>
+</body>
+</html>
